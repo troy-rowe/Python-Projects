@@ -1,21 +1,17 @@
 class Incident:
-    def __init__(self, incident_id: int, name: str, incident_type: str, location: str, description: str) -> None:
-        self.incident_id = incident_id
-        self.name = name
-        self.incident_type = incident_type
-        self.location = location
-        self.description = description
+    def __init__(self) -> None:
+        pass
 
     def create_incident(self) -> list[int | str]:
-        self.incident_id: int = int(input("Generate a number for this incident: "))
-        self.name: str = input("Enter the officer's name: ")
-        self.incident_type: str = input("What type was this incident? ")
-        self.location: str = input("Where did this incident occur? ")
-        self.description: str = input("Enter a brief description of the incident: ")
+        incident_id: int = int(input("Generate a number for this incident: "))
+        name: str = input("Enter the officer's name: ")
+        incident_type: str = input("What type was this incident? ")
+        location: str = input("Where did this incident occur? ")
+        description: str = input("Enter a brief description of the incident: ")
 
-        creation_list: list[int | str] = [self.incident_id, self.name, self.incident_type, self.location, self.description]
+        incident: list[int | str] = [incident_id, name, incident_type, location, description]
 
-        return creation_list
+        return incident
 
     def view_all_incidents(self):
         pass
@@ -36,7 +32,10 @@ while True:
     occurrence.lower()
 
     if occurrence == 'yes':
-        Incident.create_incident()
+        incident: Incident = Incident()
+        incident.create_incident()
+
+        incident_instances.append(incident)
 
     if occurrence == 'no':
         break
